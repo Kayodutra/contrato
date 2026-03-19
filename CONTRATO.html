@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Contrato — Kayo Dutra dos Santos</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1a2744; --navy2:#2c3e6b; --gold:#c9a84c; --goldl:#e8cc82;
+    --cream:#faf8f3; --gray:#6b7280; --green:#1a6b3c; --border:#e5dfc8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);font-size:15px;line-height:1.7;}
+
+  .hdr{background:var(--navy);padding:28px 20px 22px;text-align:center;position:relative;}
+  .hdr::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--goldl),var(--gold));}
+  .hdr-lbl{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:6px;}
+  .hdr h1{font-family:'Playfair Display',serif;color:#fff;font-size:21px;line-height:1.35;}
+  .hdr-sub{font-size:12px;color:rgba(255,255,255,.5);margin-top:5px;font-style:italic;}
+
+  .page{padding:20px 18px;}
+  .card{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden;box-shadow:0 2px 14px rgba(26,39,68,.07);margin-bottom:16px;}
+  .card-hdr{background:var(--navy);padding:16px 18px;}
+  .card-hdr h2{font-family:'Playfair Display',serif;color:#fff;font-size:15px;}
+  .card-hdr p{color:var(--gold);font-size:11px;margin-top:3px;font-style:italic;}
+  .card-body{padding:18px;}
+
+  .clause{margin-bottom:18px;}
+  .ctitle{font-weight:700;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--navy2);border-left:3px solid var(--gold);padding-left:9px;margin-bottom:9px;}
+  .clause p{font-size:13px;color:#333;margin-bottom:5px;}
+  .clause ul{list-style:none;}
+  .clause ul li{font-size:13px;color:#333;padding:2px 0 2px 14px;position:relative;}
+  .clause ul li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:10px;top:4px;}
+  .note{background:#fef9ec;border-radius:6px;padding:9px 12px;border-left:3px solid var(--gold);font-size:12px;margin:8px 0;}
+  .divr{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:14px 0;}
+
+  .inline-wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;font-size:13px;color:#333;margin-bottom:5px;}
+  .iinput{border:none;border-bottom:1.5px solid var(--navy2);background:transparent;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--navy);padding:0 3px 1px;outline:none;font-style:italic;flex:1;min-width:120px;max-width:100%;}
+  .iinput::placeholder{color:#bbb;}
+
+  .sec-title{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:3px;}
+  .sec-sub{font-size:12px;color:var(--gray);margin-bottom:16px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--navy2);margin-bottom:5px;}
+  .field input{width:100%;padding:11px 13px;border:1.5px solid #ddd5be;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--navy);background:var(--cream);outline:none;-webkit-appearance:none;transition:border-color .2s;}
+  .field input:focus{border-color:var(--navy2);background:#fff;}
+  .due-box{background:#f0f9f4;border:1px solid #a7d7b8;border-radius:8px;padding:11px 14px;font-size:13px;color:var(--green);font-weight:500;display:none;margin-top:-6px;margin-bottom:6px;}
+  .due-box.on{display:block;}
+
+  /* ASSINATURA TEXTO */
+  .sig-area{border:2px dashed #c9b87a;border-radius:10px;background:#fffdf7;padding:16px;text-align:center;}
+  .sig-area input{width:100%;border:none;background:transparent;font-family:'Dancing Script',cursive;font-size:32px;color:var(--navy);text-align:center;outline:none;padding:8px 0;}
+  .sig-area input::placeholder{font-family:'DM Sans',sans-serif;font-size:14px;color:#ccc;font-style:italic;}
+  .sig-hint{font-size:11.5px;color:#bbb;margin-top:4px;}
+
+  /* BOTÕES */
+  .btn-gerar{width:100%;padding:17px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px;position:relative;overflow:hidden;}
+  .btn-gerar::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.5),transparent);}
+  .btn-gerar:active{opacity:.88;}
+
+  /* COMPROVANTE OVERLAY */
+  #overlay{display:none;position:fixed;inset:0;background:rgba(10,18,40,.92);z-index:999;flex-direction:column;align-items:center;padding:16px 0;overflow-y:auto;}
+  #overlay.on{display:flex;}
+  #compWrap{width:100%;max-width:400px;padding:0 16px;}
+  #compImg{width:100%;border-radius:14px;box-shadow:0 8px 40px rgba(0,0,0,.5);display:block;}
+  .ov-btns{display:flex;gap:10px;margin-top:14px;width:100%;max-width:400px;padding:0 16px;}
+  .btn-share{flex:1;padding:15px;background:linear-gradient(135deg,var(--gold),var(--goldl));color:var(--navy);border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;}
+  .btn-close{padding:15px 18px;background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;cursor:pointer;}
+
+  .sep{display:flex;align-items:center;gap:10px;margin:20px 0 16px;}
+  .sep::before,.sep::after{content:'';flex:1;height:1px;background:var(--border);}
+  .sep span{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);white-space:nowrap;}
+  .req{color:#c0392b;font-size:10px;margin-left:2px;}
+  .info-note{background:#fff9ec;border:1px solid #f0d97a;border-radius:8px;padding:11px 14px;font-size:12.5px;color:#7a5c00;margin-bottom:14px;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-lbl">Documento Digital</div>
+  <h1>Contrato de Prestação<br>de Serviços</h1>
+  <div class="hdr-sub">Social Media & Gestão de Tráfego</div>
+</div>
+
+<div class="page">
+
+  <div class="card">
+    <div class="card-hdr">
+      <h2>CONTRATO DE PRESTAÇÃO DE SERVIÇOS</h2>
+      <p>Social Media & Gestão de Tráfego Pago</p>
+    </div>
+    <div class="card-body">
+
+      <div class="clause">
+        <div class="ctitle">1. Das Partes</div>
+        <p><strong>CONTRATADO(A):</strong> Kayo Dutra dos Santos — CPF: 152.763.326-81</p>
+        <div class="inline-wrap">
+          <strong>CONTRATANTE:</strong>
+          <input class="iinput" id="c1name" placeholder="Nome do contratante" oninput="sync('fName',this.value)">
+          <span>— CPF/CNPJ:</span>
+          <input class="iinput" id="c1doc" placeholder="000.000.000-00" oninput="sync('fDoc',this.value)" style="min-width:120px;max-width:160px">
+        </div>
+      </div>
+
+      <div class="divr"></div>
+
+      <div class="clause">
+        <div class="ctitle">2. Do Objeto</div>
+        <p><strong>2.1 Social Media</strong></p>
+        <ul>
+          <li>3 (três) postagens semanais nas redes sociais definidas entre as partes</li>
+          <li>Criação de arte e copywriting para cada publicação</li>
+          <li>Gestão do calendário editorial mensal</li>
+          <li>Monitoramento de comentários e interações</li>
+          <li>Relatório mensal de desempenho</li>
+        </ul>
+        <p style="margin-top:9px"><strong>2.2 Gestão de Tráfego Pago</strong></p>
+        <ul>
+          <li>Criação e gerenciamento de campanhas (Meta Ads / Google Ads)</li>
+          <li>Otimização contínua e segmentação de público</li>
+          <li>Testes A/B e acompanhamento de métricas</li>
+        </ul>
+        <div class="note">⚠️ O valor do investimento em mídia paga (budget) <strong>não</strong> está incluído neste contrato e será custeado diretamente pelo CONTRATANTE.</div>
+      </div>
+
+      <div class="divr"></div>
+
+      <div class="clause">
+        <div class="ctitle">3. Valor e Pagamento</div>
+        <p><strong>Valor mensal:</strong> R$ 450,00 (quatrocentos e cinquenta reais)</p>
+        <p><strong>Forma:</strong> Pix, até o dia 20 de cada mês</p>
+      </div>
+
+      <div class="divr"></div>
+
+      <div class="clause">
+        <div class="ctitle">4. Vigência e Rescisão</div>
+        <p>Contrato por prazo indeterminado, com renovação mensal automática.</p>
+        <p>Rescisão mediante aviso prévio de <strong>1 (uma) semana</strong>, por escrito.</p>
+      </div>
+
+      <div class="divr"></div>
+
+      <div class="clause">
+        <div class="ctitle">5. Obrigações das Partes</div>
+        <p><strong>CONTRATADO(A):</strong></p>
+        <ul>
+          <li>Executar os serviços com qualidade e nos prazos acordados</li>
+          <li>Manter sigilo sobre as informações do CONTRATANTE</li>
+          <li>Entregar relatórios mensais de desempenho</li>
+        </ul>
+        <p style="margin-top:8px"><strong>CONTRATANTE:</strong></p>
+        <ul>
+          <li>Fornecer acessos, materiais e informações necessárias</li>
+          <li>Efetuar pagamentos conforme Cláusula 3</li>
+          <li>Aprovar ou solicitar ajustes em até 48 horas após envio</li>
+          <li>Arcar com o budget de mídia paga</li>
+        </ul>
+      </div>
+
+      <div class="divr"></div>
+
+      <div class="clause">
+        <div class="ctitle">6. Direitos Autorais</div>
+        <p>Todo o conteúdo criado durante a vigência deste contrato é de propriedade do CONTRATANTE após a quitação integral dos pagamentos. O CONTRATADO(A) pode utilizar os trabalhos em seu portfólio, salvo proibição expressa.</p>
+      </div>
+
+      <div class="divr"></div>
+
+      <div class="clause">
+        <div class="ctitle">7. Confidencialidade</div>
+        <p>Ambas as partes comprometem-se a manter sigilo de todas as informações trocadas durante e por 2 (dois) anos após o encerramento do contrato.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sep"><span>Dados do Contratante</span></div>
+  <div class="info-note">ℹ️ Preencha os campos abaixo para gerar o comprovante.</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="sec-title">Informações</div>
+      <div class="sec-sub">Dados de quem está contratando os serviços</div>
+      <div class="field">
+        <label>Nome completo <span class="req">*</span></label>
+        <input type="text" id="fName" placeholder="Nome do cliente" oninput="sync('c1name',this.value)">
+      </div>
+      <div class="field">
+        <label>CPF ou CNPJ <span class="req">*</span></label>
+        <input type="text" id="fDoc" placeholder="000.000.000-00" oninput="sync('c1doc',this.value)">
+      </div>
+      <div class="field">
+        <label>Cidade / Estado</label>
+        <input type="text" id="fCity" placeholder="Ex: Belo Horizonte - MG">
+      </div>
+      <div class="field">
+        <label>E-mail (opcional)</label>
+        <input type="email" id="fEmail" placeholder="email@exemplo.com">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="sec-title">Data de Início</div>
+      <div class="sec-sub">O primeiro vencimento será calculado automaticamente</div>
+      <div class="field">
+        <label>Data de início <span class="req">*</span></label>
+        <input type="date" id="fStart" oninput="calcDue()">
+      </div>
+      <div class="due-box" id="dueBox">📅 Primeiro vencimento: <strong id="dueVal">—</strong></div>
+    </div>
+  </div>
+
+  <div class="sep"><span>Assinatura</span></div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="sec-title">Assinar Contrato</div>
+      <div class="sec-sub" style="margin-bottom:12px">Digite seu nome completo como assinatura digital</div>
+      <div class="sig-area">
+        <input type="text" id="fSig" placeholder="Digite seu nome aqui" autocomplete="off" spellcheck="false">
+        <div class="sig-hint">✍️ Sua assinatura aparecerá no comprovante</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-gerar" onclick="gerarComprovante()">✅ Assinar e Gerar Comprovante</button>
+  <p style="text-align:center;font-size:11.5px;color:#bbb;margin-top:8px;margin-bottom:28px">Será gerada uma imagem pronta para compartilhar</p>
+
+</div>
+
+<!-- OVERLAY COMPROVANTE -->
+<div id="overlay">
+  <div id="compWrap">
+    <canvas id="compCanvas" style="display:none"></canvas>
+    <img id="compImg" alt="Comprovante">
+  </div>
+  <div class="ov-btns">
+    <button class="btn-share" onclick="compartilhar()">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      Compartilhar
+    </button>
+    <button class="btn-close" onclick="fecharOverlay()">✕ Fechar</button>
+  </div>
+</div>
+
+<script>
+function sync(id, val){ const el=document.getElementById(id); if(el) el.value=val; }
+
+function calcDue(){
+  const v=document.getElementById('fStart').value;
+  const box=document.getElementById('dueBox');
+  if(!v){box.classList.remove('on');return;}
+  const d=new Date(v+'T12:00:00'), due=new Date(d);
+  due.setMonth(due.getMonth()+1);
+  document.getElementById('dueVal').textContent=due.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  box.classList.add('on');
+}
+
+function fmtDate(v){
+  if(!v) return '—';
+  return new Date(v+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+}
+function getDue(v){
+  if(!v) return '—';
+  const d=new Date(v+'T12:00:00'); d.setMonth(d.getMonth()+1);
+  return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+}
+
+let comprovanteDataURL = null;
+
+function gerarComprovante(){
+  const name  = document.getElementById('fName').value.trim();
+  const doc   = document.getElementById('fDoc').value.trim();
+  const city  = document.getElementById('fCity').value.trim();
+  const email = document.getElementById('fEmail').value.trim();
+  const start = document.getElementById('fStart').value;
+  const sig   = document.getElementById('fSig').value.trim();
+
+  if(!name)  { alert('Informe o nome do contratante.'); document.getElementById('fName').focus(); return; }
+  if(!doc)   { alert('Informe o CPF ou CNPJ.'); document.getElementById('fDoc').focus(); return; }
+  if(!start) { alert('Informe a data de início.'); document.getElementById('fStart').focus(); return; }
+  if(!sig)   { alert('Digite seu nome como assinatura.'); document.getElementById('fSig').focus(); return; }
+
+  const startStr = fmtDate(start);
+  const dueStr   = getDue(start);
+  const signedAt = new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+
+  // ── CANVAS ──
+  const scale = 2;
+  const W = 420, H = 880;
+  const c = document.getElementById('compCanvas');
+  c.width  = W * scale;
+  c.height = H * scale;
+  c.style.width  = W + 'px';
+  c.style.height = H + 'px';
+  const ctx = c.getContext('2d');
+  ctx.scale(scale, scale);
+
+  // fundo
+  ctx.fillStyle = '#f5f2ea';
+  ctx.fillRect(0, 0, W, H);
+
+  // borda topo ouro
+  ctx.fillStyle = '#c9a84c';
+  ctx.fillRect(0, 0, W, 4);
+
+  // header navy
+  ctx.fillStyle = '#1a2744';
+  ctx.fillRect(0, 4, W, 110);
+
+  // label topo
+  ctx.fillStyle = '#c9a84c';
+  ctx.font = '600 10px DM Sans, sans-serif';
+  ctx.letterSpacing = '3px';
+  ctx.textAlign = 'center';
+  ctx.fillText('COMPROVANTE DE CONTRATO', W/2, 28);
+
+  ctx.letterSpacing = '0px';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 19px Playfair Display, serif';
+  ctx.fillText('Prestação de Serviços', W/2, 58);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.font = 'italic 12px DM Sans, sans-serif';
+  ctx.fillText('Social Media & Gestão de Tráfego', W/2, 78);
+
+  // ícone check
+  ctx.fillStyle = '#4ade80';
+  ctx.beginPath(); ctx.arc(W/2, 148, 28, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 26px sans-serif';
+  ctx.fillText('✓', W/2, 157);
+
+  ctx.fillStyle = '#1a2744';
+  ctx.font = 'bold 16px Playfair Display, serif';
+  ctx.fillText('Contrato Assinado', W/2, 194);
+
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '12px DM Sans, sans-serif';
+  ctx.fillText(signedAt, W/2, 212);
+
+  // ── LINHAS INFO ──
+  const rows = [
+    { label: 'CONTRATADO(A)',   value: 'Kayo Dutra dos Santos' },
+    { label: 'CPF',             value: '152.763.326-81' },
+    { label: 'CONTRATANTE',     value: name },
+    { label: 'CPF/CNPJ',        value: doc },
+    city  ? { label: 'CIDADE',  value: city }  : null,
+    email ? { label: 'E-MAIL',  value: email } : null,
+    { label: 'SERVIÇOS',        value: 'Social Media + Tráfego Pago' },
+    { label: 'POSTAGENS',       value: '3 por semana' },
+    { label: 'VALOR MENSAL',    value: 'R$ 450,00' },
+    { label: 'PAGAMENTO',       value: 'Pix — até dia 20' },
+    { label: 'INÍCIO',          value: startStr },
+    { label: '1º VENCIMENTO',   value: dueStr },
+    { label: 'RESCISÃO',        value: 'Aviso prévio de 1 semana' },
+  ].filter(Boolean);
+
+  let y = 240;
+  const rowH = 38;
+  const padL = 24, padR = 24;
+
+  rows.forEach((row, i) => {
+    // fundo alternado
+    ctx.fillStyle = i%2===0 ? '#ffffff' : '#f5f1e6';
+    ctx.fillRect(padL, y, W-padL-padR, rowH);
+
+    // label
+    ctx.fillStyle = '#2c3e6b';
+    ctx.font = '600 9.5px DM Sans, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(row.label, padL+12, y+14);
+
+    // value
+    ctx.fillStyle = '#1a2744';
+    ctx.font = row.label==='VALOR MENSAL' ? 'bold 13.5px DM Sans, sans-serif' : '500 13px DM Sans, sans-serif';
+    // truncar se muito longo
+    let val = row.value;
+    ctx.font = row.label==='VALOR MENSAL' ? 'bold 13.5px DM Sans, sans-serif' : '500 13px DM Sans, sans-serif';
+    while(ctx.measureText(val).width > W-padL-padR-20 && val.length > 10) val = val.slice(0,-1);
+    if(val !== row.value) val = val.slice(0,-1)+'…';
+    ctx.fillText(val, padL+12, y+30);
+  });
+
+  y += rows.length * rowH + 20;
+
+  // ── ASSINATURA ──
+  ctx.fillStyle = '#ffffff';
+  roundRect(ctx, padL, y, W-padL-padR, 90, 10);
+  ctx.fill();
+  ctx.strokeStyle = '#c9a84c';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5,4]);
+  roundRect(ctx, padL, y, W-padL-padR, 90, 10);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '10px DM Sans, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('ASSINATURA DO CONTRATANTE', W/2, y+18);
+
+  // linha assinatura
+  ctx.strokeStyle = '#1a2744';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(padL+20, y+60); ctx.lineTo(W-padL-20, y+60); ctx.stroke();
+
+  // texto assinatura em cursiva
+  ctx.fillStyle = '#1a2744';
+  ctx.font = `bold ${Math.min(32, Math.max(18, Math.floor(220 / (sig.length * 0.6 + 1))))  }px Dancing Script, cursive`;
+  ctx.textAlign = 'center';
+  ctx.fillText(sig, W/2, y+56);
+
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '11px DM Sans, sans-serif';
+  ctx.fillText(name + ' — ' + doc, W/2, y+76);
+
+  y += 110;
+
+  // ── RODAPÉ ──
+  ctx.fillStyle = '#1a2744';
+  ctx.fillRect(0, y, W, 50);
+  ctx.fillStyle = '#c9a84c';
+  ctx.font = '600 10px DM Sans, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Kayo Dutra dos Santos — CPF: 152.763.326-81', W/2, y+20);
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.font = '10px DM Sans, sans-serif';
+  ctx.fillText('Documento gerado digitalmente em ' + signedAt, W/2, y+38);
+
+  // recalcula altura total real
+  const totalH = y + 50;
+  if(totalH < H){
+    // se sobrou espaço, bom
+  }
+
+  comprovanteDataURL = c.toDataURL('image/png');
+  document.getElementById('compImg').src = comprovanteDataURL;
+  document.getElementById('overlay').classList.add('on');
+  document.getElementById('overlay').scrollTop = 0;
+}
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+  ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+  ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y);
+  ctx.closePath();
+}
+
+async function compartilhar(){
+  if(!comprovanteDataURL) return;
+
+  // tenta Web Share API (funciona no celular)
+  if(navigator.share){
+    try{
+      const blob = await (await fetch(comprovanteDataURL)).blob();
+      const file = new File([blob], 'contrato_assinado.png', {type:'image/png'});
+      await navigator.share({ files:[file], title:'Contrato Assinado', text:'Segue o comprovante do contrato.' });
+      return;
+    }catch(e){ /* fallback */ }
+  }
+
+  // fallback: baixa a imagem
+  const a = document.createElement('a');
+  a.href = comprovanteDataURL;
+  a.download = 'contrato_assinado.png';
+  a.click();
+}
+
+function fecharOverlay(){
+  document.getElementById('overlay').classList.remove('on');
+}
+
+// init
+window.addEventListener('load', ()=>{
+  document.getElementById('fStart').valueAsDate = new Date();
+  calcDue();
+});
+</script>
+</body>
+</html>
